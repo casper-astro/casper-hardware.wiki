@@ -31,10 +31,10 @@ The SKARAB design includes the following notable features:
 * Power: Input 115/220 Vac
 
 {|style="margin: 0 auto;"
-| [[File:Skarab_hw.png|thumb|left|upright=2.0|SKARAB board]]
-| [[File:SKARAB_with_HMC.png|thumb|left|upright=2.0|SKARAB board with HMC Mezzanine Cards]]
-| [[File:SKARABs_in_rack_front_view.png|thumb|left|upright=2.0|SKARAB boards in rack (front view)]]
-| [[File:SKARABs_in_rack_back_view.png|thumb|left|upright=2.0|SKARAB boards in rack (back view)]]
+| [[https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/SKARAB/photos/Skarab_hw.png|thumb|left|upright=2.0|SKARAB board]]
+| [[https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/SKARAB/photos/SKARAB_with_HMC.png|thumb|left|upright=2.0|SKARAB board with HMC Mezzanine Cards]]
+| [[https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/SKARAB/photos/SKARABs_in_rack_front_view.png|thumb|left|upright=2.0|SKARAB boards in rack (front view)]]
+| [[https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/SKARAB/photos/SKARABs_in_rack_back_view.png|thumb|left|upright=2.0|SKARAB boards in rack (back view)]]
 |}
 
 == Block Diagram ==
