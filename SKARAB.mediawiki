@@ -40,7 +40,7 @@ The SKARAB design includes the following notable features:
 == Block Diagram ==
 The current block diagram is shown below:
 
-[[File:SKARAB_bd_2.png|center|upright=2.0|SKARAB Block Diagram]]
+[[https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/SKARAB/block_diagrams/SKARAB_bd_2.png|center|upright=2.0|SKARAB Block Diagram]]
 
 == Project Status ==
 The SKARAB hardware is in full production. 
