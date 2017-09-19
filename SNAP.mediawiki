@@ -153,57 +153,6 @@ The board could also be used as a low cost CASPER ADC and signal processing boar
 *** Two (2) 10Gbit SFP+ Ethernet connectors
 
 
-* '''Block Diagram'''
-** [[File:SNAP_BlockDiagram.pdf]] or direct link [https://casper.berkeley.edu/wiki/images/8/82/SNAP_BlockDiagram.pdf Block Diagram (pdf)]
-
-
-* '''Schematics v1.0'''
-** '''PDF schematics:''' [[File:DAB-HERALD_Schematic.pdf]] or direct link [https://casper.berkeley.edu/wiki/images/0/06/DAB-HERALD_Schematic.pdf schematics (pdf)]
-** '''Zipped Orcad Schematics of SNAP Board''' [[File:paper.zip]]
-
-* '''Schematics v2.1'''
-** v2.0 fixes ZDok+ connector and power connector footprints, as well as minor bugfixes and improvements. See sheet 7 of the schematics for details.
-** v2.1 fixes FPGA temp/voltage monitoring. See sheet 7 of the schematics for details.
-** '''PDF schematics:''' [[File:DAB-HERALD_Schematic_revC.pdf]] or direct link [https://casper.berkeley.edu/wiki/images/8/8e/DAB-HERALD_Schematic_revC.pdf schematics (pdf)]
-*** Warning:  The ASCII art diagram of showing the ZDok+ connector pin locations on page 27 is not correct for a bird's eye view of the top of the board.  It has signal pins reversed; A1 and A20 should be swapped.  The ASCII art drawing on page 7 is correct.
-*** Warning:  The comments on page 9 stating that the VCCO of the IO banks for the ZDok+ signal pins will probably be 3.3V and on bank 16 are incorrect.  The diagram and changes for Rev B comment on page 7 are correct: the banks are 12, 13 and 14 and the voltage is 2.5V.  The comment on page 12 that VADJ_FPGA probably set to 2.5V is also correct.
-** '''Zipped Orcad Schematics of SNAP Board:''' [[File:DAB-HERALD_orcad_revC.zip]]
-** '''ASCII text netlist (Mentor PADS format)''' [[File:DAB-HERALD_Schematic_revC_netlist.txt]] direct linke [https://casper.berkeley.edu/wiki/images/8/89/DAB-HERALD_Schematic_revC_netlist.txt netlist (ASCII text)]
-
-* '''Photos of SNAP Board'''
-** [https://casper.berkeley.edu/wiki/images/1/17/SNAP_bare.zip SNAP board bare (with logos) (zip)]
-** [https://casper.berkeley.edu/wiki/images/e/e6/SNAP_populated.zip SNAP board populated (zip)]
-** [https://casper.berkeley.edu/wiki/images/f/fe/SNAPv1_labled_assembly.pdf SNAPv2 board populated labled (pdf)]
-
-
-* '''Reviewed Schematic with comments'''
-** [[File:DAB-HERALD_Schematic_JMR_RLM_JHG-1.pdf]]
-
-* '''Bill of Materials'''
-** Rev 1: [[File:SNAP_BOM_prelim.xls]] or direct link [https://casper.berkeley.edu/wiki/images/9/95/SNAP_BOM_prelim.xls BOM (xls)]
-** Rev 2: [[File:SNAP_BOM_prelim_C.xls]] or direct link [https://casper.berkeley.edu/wiki/images/7/74/SNAP_BOM_prelim_C.xls BOM (xls)]
-** The Gerber zip files, found below, also include the top and bottom assembly drawings and pick and place files.
-
-* '''Design Description'''
-** [[File:Digital Acquisition Board - HERALD Design Manual.pdf]]
-
-* '''Bare Board Fabrication Gerber Files'''
-** The Gerber file zip files also include the top and bottom assembly drawings and pick and place file.
-** Rev 1.0.2  obsolete  [[File:SNAPProduction.zip]] or direct link [https://casper.berkeley.edu/wiki/images/f/f7/SNAPProduction.zip SNAPProduction.zip (zip)]
-** Rev 2.1.1  in production  [[File:SNAP-V2_1_1.zip]] or direct link [https://casper.berkeley.edu/wiki/images/c/c6/SNAP-V2_1_1.zip SNAP-V2_1_1.zip (zip)]
-
-* '''Board Layout (place and route) Design Files'''
-** Rev 1.0.2  obsolete  [[File:SNAP-V1_0_2.brd.zip]] or direct link [https://casper.berkeley.edu/wiki/images/3/39/SNAP-V1_0_2.brd.zip SNAP-V1_0_2.brd.zip (zip)]
-** Rev 2.1.1  in production  [[File:SNAP-V2_1_1_board_place_and_route.zip]] or direct link [https://casper.berkeley.edu/wiki/images/e/e3/SNAP-V2_1_1_board_place_and_route.zip  SNAP-V2_1_1_board_place_and_route.zip (zip)]
-
-* '''Enclosure Files'''
-** [[File:SNAP V2 enclosure release - pack-n-go export.zip]]
-** [[File:RFT 8x10 enclosure drawings.zip]]
-** [[File:SNAPV2_step_031617.tar]]
-** [[File:SNAPV2_pdf_031617.tar]]
-** [[File:SNAPV2_vendorinfo.tar]]
-
-
 '''Data Sheets'''
 * [http://www.analog.com/en/power-management/linear-regulators/adp123/products/product.html Analog Devices ADP123AUJZ-R7 adjustable voltage regulator web site]  or  [http://www.analog.com/static/imported-files/data_sheets/ADP122_123.pdf ADP123 data sheet (pdf)]
 ** Generates the SPI Flash's 2.8V data sheet from 5V
