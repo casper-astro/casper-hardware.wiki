@@ -21,9 +21,11 @@ August 2016: SNAP is being used for various spectrometer apps at a handfull of i
 ## Top-Level Specifications
 
 **FPGA**
+
 The SNAP features a XC7K160T-2FFG676C FPGA, though has been designed such that it can also accommodate larger XC7K325T-2FFG676C and XC7K410T-2FFG676C if necessary. See the [Xilinx Kintex 7 Product Table](http://www.xilinx.com/products/silicon-devices/fpga/kintex-7) for more information.
 
 **ADC**
+
 SNAP features three [HMCAD1511](http://www.analog.com/en/products/analog-to-digital-converters/hmcad1511.html) ADC chips. These can be operated as:
 * three sets of 4 inputs at 250 Msps for a total of 12 inputs or
 * three sets of 2 inputs at 500 Msps for a total of 6 inputs or
@@ -31,6 +33,7 @@ SNAP features three [HMCAD1511](http://www.analog.com/en/products/analog-to-digi
 
 
 **Processor**
+
 The SNAP does not have an on-board processor, but can be used in conjunction with a [Raspberry Pi](http://www.raspberrypi.org) board connected via 40-pin ribbon cable. When used in this way, the SNAP interface uses the same `katcp` protocol used by ROACH and ROACH2 boards.
 
 **Frequency synthesizer**
