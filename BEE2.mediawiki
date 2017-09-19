@@ -1,5 +1,3 @@
-[[Image:bee2.jpg | thumb | BEE2 v1.0]]
-
 The BEE2 ('''B'''erkeley '''E'''mulation '''E'''gine) is the current CASPER workhorse signal processing platform.
 
 Learn more about the BEE2 by visiting the BEE2 page:
