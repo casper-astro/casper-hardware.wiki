@@ -7,6 +7,9 @@
 
 [SNAP](https://github.com/casper-astro/casper-hardware/wiki/SNAP)
 
+[SKARAB](https://github.com/casper-astro/casper-hardware/wiki/SKARAB)
+
+
 ## Commercial Boards
 
 # ZDOK ADCs
