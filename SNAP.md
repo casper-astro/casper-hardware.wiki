@@ -13,7 +13,7 @@ SNAP is a low-cost FGPA board with on-board ADCs, frequency synthesizer, and two
 
 The board could also be used as a low cost CASPER ADC and signal processing board for education and low to mid performance instrumentation. 
 
-
+![SNAP Photo](https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/SNAP/photos/snap_photo.png)
 
 ## Status
 August 2016: SNAP is being used for various spectrometer apps at a handfull of institutions including UC Berkeley, JPL, and Swinburne. For availability information contact Mo Ohady at Digicom -- email mo@digicom.org
@@ -40,3 +40,6 @@ The SNAP does not have an on-board processor, but can be used in conjunction wit
 SNAP features a [TI LMX2581](http://www.ti.com/product/lmx2581#technicaldocuments) synthesizer. This requires an external reference (usually 10 MHz, though other frequencies are supported), and can be used to generate an appropriate sampling clock for the SNAP ADCs.
 
 For more information on chipsets, see [the SNAP documentation repository](https://github.com/casper-astro/casper-hardware/tree/master/FPGA_Hosts/SNAP/documentation).
+
+## Chassis
+For use in HERA, an RFI-tight SNAP chassis, based on a Compac enclosure has been developed. See [here](https://github.com/casper-astro/casper-hardware/tree/master/FPGA_Hosts/SNAP/enclosure) for details.
