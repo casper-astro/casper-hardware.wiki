@@ -9,17 +9,13 @@ UC Berkeley: Dave DeBoer, Jack Hickish, Aaron Parsons, Dan Werthimer
 
 '''Description'''
 
-We have developed a low-cost FGPA board with on board ADCs, frequency synthesizer, and two 10Gbit Ethernet ports.  This board is intended for digitizing data at each telescope of a large array, time stamping the data, and sending the ADC time domain data over Ethernet to a central computing facility. The board was designed for the Hydrogen Epoch of Reionization Array (HERA). 
+SNAP is a low-cost FGPA board with on-board ADCs, frequency synthesizer, and two 10 Gb/s Ethernet ports.  This board is intended for digitizing data at each telescope of a large array, time stamping the data, and sending the ADC time domain data over Ethernet to a central computing facility. The board was designed for the Hydrogen Epoch of Reionization Array (HERA). 
 
 The board could also be used as a low cost CASPER ADC and signal processing board for education and low to mid performance instrumentation. 
 
 
 '''Status'''
-* 2014aug19: The PO for the first batch of bare fabricated boards was submitted.
-* 2014sep23: The first batch of bare fabricated boards have arrived at UC Berkeley.
-* 2014nov02: 4 boards have been assembled, stuff and soldered, at least partially.  Testing has started.
-* 2016aug09: 4 rev 2 boards at UCB. Several more on order. Being used for various spectrometer apps. Available to order -- email mo@digicom.org
-
+August 2016: SNAP is being used for various spectrometer apps at a handfull of institutions including UC Berkeley, JPL, and Swinburne. For availability information contact Mo Ohady at Digicom -- email mo@digicom.org
 
 
 '''Chipsets'''
