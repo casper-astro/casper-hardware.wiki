@@ -112,13 +112,16 @@ All sensors are available using kcp commands. You can telnet to the board to run
  ?sensor-value - lists all the current values
  ?sensor-sampling sensor_name event - this will give updates when the sensor changes.
 
-##Enclosure
-[[ROACH_2_Enclosure]]
+<!--## Enclosure
+[[ROACH_2_Enclosure]]-->
 
-##Usage Manuals, Guides, Memos, etc.
-*[[ROACH DDR3 Memory Modules | ROACH DDR3 Modules]].
-* Sync inputs
-** For Roach2 rev1 and Roach2 rev2 there are at least two possible sync inputs:
-*** via the vertical mount SMA receptacle connector J10.  This signal is terminated into 50 ohms and then turned into the LVDS differential pair "AUX_SYNCI_P" and "AUX_SYNCI_N" via an Analog Devices ADCMP605BCPZ comparator and enters the FPGA at pins BB16 and BB17.
-*** via the vertical mount SMA receptacle connector J9.  This signal is terminated into 50 ohms and then turned into the LVDS differential pair "AUX_CKL_P" and "AUX_CLK_N" via an Analog Devices ADCMP605BCPZ comparator and enters the FPGA at pins AV16 and AW16. These pins are designated as single region clock capable (SRCC) and thus are apt to be better suited to drive signals with stricter timing requirements (high speed, numerous loads, ...)
-*** These pins are in the standard Roach1 design libraries but the updated GPIO block in the ADC16 gateware repository may be required for the Roach2 rev 2.
+## Usage Manuals, Guides, Memos, etc.
+<!--*[[ROACH DDR3 Memory Modules | ROACH DDR3 Modules]].-->
+* Sync inputs:
+
+    * For Roach2 rev1 and Roach2 rev2 there are at least two possible sync inputs:
+
+        * via the vertical mount SMA receptacle connector J10.  This signal is terminated into 50 ohms and then turned into the LVDS differential pair "AUX_SYNCI_P" and "AUX_SYNCI_N" via an Analog Devices ADCMP605BCPZ comparator and enters the FPGA at pins BB16 and BB17.
+
+        * via the vertical mount SMA receptacle connector J9.  This signal is terminated into 50 ohms and then turned into the LVDS differential pair "AUX_CKL_P" and "AUX_CLK_N" via an Analog Devices ADCMP605BCPZ comparator and enters the FPGA at pins AV16 and AW16. These pins are designated as single region clock capable (SRCC) and thus are apt to be better suited to drive signals with stricter timing requirements (high speed, numerous loads, ...)    
+        * These pins are in the standard Roach1 design libraries but the updated GPIO block in the ADC16 gateware repository may be required for the Roach2 rev 2.
