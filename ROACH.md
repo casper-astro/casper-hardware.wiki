@@ -1,4 +1,4 @@
-# This page is taken from the ROACH2-rev2 page of the CASPER wiki, and may require updating
+## This information on this page is taken from the ROACH2-rev2 page of the CASPER wiki, and may require updating
 
 <!-- [[Image:ROACHLogo.png|thumb|The official ROACH logo.]]-->
 
@@ -24,9 +24,6 @@ The ROACH-2 design includes the following notable features:
 The current block diagram is shown below:
 <!--[[Image:Roach2 block diagram0.3.png|center|1024px|Current Block Diagram]]-->
 
-## Project Status 
-The first prototypes have been assembled and are currently being tested.
-
 ### Github repository 
 A Github repository is used to host all the ROACH-2 design files.
 
@@ -43,7 +40,7 @@ The roach2.PcbDoc and various schematics files like qdr0_1.SchDoc may be viewed 
 
 ## Design
 
-ROACH-2 was primarily specified for the packetised correlator, which was considered to be the most demanding application. A number of configurations were considered, including PAPER, ATA and MeerKAT's upcoming requirements. The [[ROACH2 packetised correlator sizing | calculations for memory sizing, datarates and bus widths can be found here]].
+ROACH-2 was primarily specified for the packetised correlator, which was considered to be the most demanding application. A number of configurations were considered, including PAPER, ATA and MeerKAT's upcoming requirements. <!--The [[ROACH2 packetised correlator sizing | calculations for memory sizing, datarates and bus widths can be found here]].-->
 
 The ROACH-2 REV 2 Prototype Boards went into production in August 2012 and include modifications intended to address some of the issues encountered in the previous revision.
 
@@ -70,26 +67,14 @@ A CX4 version of this card has been designed and tested. The card supports three
 
 A quad SFP+ version is in progress.  See [[SFP+]] (Quad SFP+ Mezzanine board).
 
-
-## Production
-Prototype run of three boards completed with Digicom in August 2012.
-
-Pre-production run of 7 boards planned for September 2012.
-
-Full production still TBD.
-
 ## Toolflow
 
-Currently the MMSGE toolflow will only support 11.4-5 ISE/EDK tools. The board support package supports any ISE version beyond 11.4. In the long term we need to get the MSSGE tools working with newer tools.
+Currently the MMSGE toolflow will only support 14.7 ISE/EDK tools. 
 
 ## Documentation
+
 A ROACH-2 datasheet can be found here:
 https://github.com/ska-sa/roach2_hardware/blob/master/release/rev2/A/ASSEMBLY/ROACH2-REV2%20Datasheet.pdf
-
-## Testing/Bringup Status 
-
-The boards are currently being tested.  Check back soon for further updates.
-
 
 ## Updating tcpborphserver 3 etc. 
 
