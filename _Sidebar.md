@@ -5,6 +5,10 @@
 
 [BEE2](https://github.com/casper-astro/casper-hardware/wiki/BEE2)
 
+[ROACH](https://github.com/casper-astro/casper-hardware/wiki/ROACH)
+
+[ROACH2](https://github.com/casper-astro/casper-hardware/wiki/ROACH2)
+
 [SNAP](https://github.com/casper-astro/casper-hardware/wiki/SNAP)
 
 [SKARAB](https://github.com/casper-astro/casper-hardware/wiki/SKARAB)
