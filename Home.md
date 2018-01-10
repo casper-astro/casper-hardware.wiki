@@ -4,6 +4,8 @@ This repository contains information about CASPER-supported hardware platforms, 
 
 # FPGA Platforms
 
+![FPGA Hardware Matrix](https://github.com/casper-astro/casper-hardware/raw/master/FPGA_Hosts/hw-matrix.png)
+
 # ZDOK ADCs / DACs
 
 # Compatibility Matrix
