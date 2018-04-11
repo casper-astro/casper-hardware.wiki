@@ -170,9 +170,9 @@ https://github.com/ska-sa/mlib_devel (master branch)
 
 Refer to the above repo wiki for how to run the JASPER toolflow.
 
-You can find documentation on how to install Matlab and Xilinx Vivado under the following repo:
+You can find documentation on how to install Matlab and Xilinx Vivado under the following wiki:
 
-https://github.com/ska-sa/skarab_docs (master branch)
+https://github.com/casper-astro/mlib_devel/wiki/How-to-install-Software
 
 '''NB''': The ADC Mezzanine Card is currently not supported by the JASPER toolflow and no yellow block exists for this yet.
 
@@ -183,6 +183,10 @@ Note the design intent of SKARAB is that the flash (and backup flash) images are
 There are currently two bootloader flash images:
 * Golden Image, which is loaded if the SDRAM image is corrupt or something goes wrong with the boot up procedure (safe image)
 * Multi-boot image, which is loaded each time the SKARAB is powered up and no issues with the configuration occurred (normal image)
+
+'''NB''': The latest SKA-SA BSP and toolflow can now configure the FPGA via the SDRAM interface using the microblaze wishbone interface and no longer via the fabric interface as specified in the Firmware User Manual. The fabric configuration capability has been left in, but has been disabled in casperfpga. The fabric interface had the disadvantage of programming the SDRAM and then computing the checksum afterwards. If there was an issue then the programming would fail and the board would boot to golden image. This takes more time and can result in multiple reconfigurations in a system with many SKARABs, which can influence the observation time. 
+
+The new microblaze wishbone interface sends blocks of data and checks each block of data using the lockstep system. If the block of data is corrupt or fails then it is resent with a timeout recovery system built-in. This means that when the SDRAM is programmed the data is valid and so the board will rarely boot into the golden image. This makes the programming of the SKARAB more reliable. There is currently a lockstep mechanism between casperfpga and the microblaze and a lockstep mechanism between the microblaze and the wishbone programming FIFO.    
 
 == Documentation ==
 
@@ -202,7 +206,7 @@ The following is a best practices guide compiled by SAO when trying to bring up 
 
 2) A documentation error, now corrected,  directed us to the wrong branch of the Git Repo which obstructed builds. Use the master branch *not*  jasper_vivado_2016_2 branch.  After changing branches it was also necessary to update the vivado_config.sh script. '''NB''': jasper_vivado_2016_2 branch has since been deleted. 
 
-3) Loading and running bitcodes on SKARAB: One needs proper rev levels of the SKARAB Spartan (1.5) and Virtex 7 (2.2) FPGA firmware  (The latter was known as the “SOC” firmware, now deprecated, and includes the MicroBlaze processor IP). '''NB''': the BSP package has been updated and is now on version 2.3. 
+3) Loading and running bitcodes on SKARAB: One needs proper rev levels of the SKARAB Spartan (1.6) and Virtex 7 (2.7) FPGA firmware  (The latter was known as the “SOC” firmware, now deprecated, and includes the MicroBlaze processor IP). '''NB''': the BSP package has been updated and is now on version 2.7. 
 
 
 4) One also needs the correct version of casperfpga utility compatible with firmware versions. '''NB''': this is currently being addressed in casperfpga. 
