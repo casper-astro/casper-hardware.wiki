@@ -18,7 +18,7 @@ The SKARAB design includes the following notable features:
 * A Full-Platform Solution
 * 1 x Virtex-7 XC7VX690T FPGA (XC7VX690T-2FFG1927C) for running the user DSP algorithms
 * Microblaze softcore processor running on the Virtex 7 FPGA to provide control functions
-* 4 x MegaArray transceiver Mezzanine card slots, supporting up to 16x10Gb/s links which may be utilised for HMC and QSFP+
+* 4 x MegaArray transceiver Mezzanine card slots, supporting up to 16x10Gb/s links which may be utilised for HMC, ADC and QSFP+
 * 1 x QSFP+ Mezzanine Card with 4 x 40GbE full duplex ports
 * Optional: 1-3 x HMC Mezzanine Cards capable of operating at 32Gbps, 256bit data transfers, full duplex operation
 * Optional: 1 x ADC Mezzanine Card, 4 channel, 14 bits, 3.0 GSPS
@@ -79,9 +79,11 @@ All documentation related to the SKARAB design can be found under the following 
 
 https://github.com/ska-sa/skarab_docs (master branch)
 
-Refer to the "peralex" folder for a good description of the SKARAB hardware and firmware design. This should be read in conjunction with the casperfpga wiki, which is located at:
+Refer to the "peralex" folder for a good description of the SKARAB hardware and firmware design. This should be read in conjunction with the casperfpga wiki (to be deprecated) and ReadtheDocs, which is located at:
 
 https://github.com/ska-sa/casperfpga/wiki
+
+https://casper-toolflow.readthedocs.io/en/latest/
 
 == Mezzanine Cards ==
 
@@ -174,8 +176,6 @@ You can find documentation on how to install Matlab and Xilinx Vivado under the 
 
 https://github.com/casper-astro/mlib_devel/wiki/How-to-install-Software
 
-'''NB''': The ADC Mezzanine Card is currently not supported by the JASPER toolflow and no yellow block exists for this yet.
-
 == FPGA Configuration ==
 
 Note the design intent of SKARAB is that the flash (and backup flash) images are bootloaders, and should never be reprogrammed/overwritten with application code (behaving much like the BIOS in a PC). This is in strong contrast to how most FPGA platforms work, where end users are accustomed to programming their application into FPGA configuration flashes. While it is certainly possible to put end user images in boot flash, this defeats much of the rapid on-the-fly reconfiguration of the platform. The SDRAM-based reconfiguration should be the only option that an end user ever needs (unless non-volatility of end user application is important).  The end user application image should also contain sufficient support (BSP framework) to support further reconfiguration. If the end user SDRAM image is corrupted and/or is incorrectly set up to support further reconfiguration, then a power cycle will cause the unit to fall back to the bootloader image (boot the flash), and wait for new application code to be uploaded.
@@ -184,7 +184,7 @@ There are currently two bootloader flash images:
 * Golden Image, which is loaded if the SDRAM image is corrupt or something goes wrong with the boot up procedure (safe image)
 * Multi-boot image, which is loaded each time the SKARAB is powered up and no issues with the configuration occurred (normal image)
 
-'''NB''': The latest SKA-SA BSP and toolflow can now configure the FPGA via the SDRAM interface using the microblaze wishbone interface and no longer via the fabric interface as specified in the Firmware User Manual. The fabric configuration capability has been left in, but has been disabled in casperfpga. The fabric interface had the disadvantage of programming the SDRAM and then computing the checksum afterwards. If there was an issue then the programming would fail and the board would boot to golden image. This takes more time and can result in multiple reconfigurations in a system with many SKARABs, which can influence the observation time. The new microblaze wishbone interface sends blocks of data and checks each block of data using the lockstep system. If the block of data is corrupt or fails then it is resent with a timeout recovery system built-in. This means that when the SDRAM is programmed the data is valid and so the board will rarely boot into the golden image. This makes the programming of the SKARAB more reliable. There is currently a lockstep mechanism between casperfpga and the microblaze and a lockstep mechanism between the microblaze and the wishbone programming FIFO.    
+'''NB''': The latest SKA-SA BSP and toolflow can now configure the FPGA via the SDRAM interface using the microblaze wishbone interface and no longer via the fabric interface as specified in the Firmware User Manual.  The fabric interface had the disadvantage of programming the SDRAM and then computing the checksum afterwards. If there was an issue then the programming would fail and the board would boot to golden image. This takes more time and can result in multiple reconfigurations in a system with many SKARABs, which can influence the observation time. The new microblaze wishbone interface sends blocks of data and checks each block of data using the lockstep system. If the block of data is corrupt or fails then it is resent with a timeout recovery system built-in. This means that when the SDRAM is programmed the data is valid and so the board will rarely boot into the golden image. This makes the programming of the SKARAB more reliable. There is currently a lockstep mechanism between casperfpga and the microblaze and a lockstep mechanism between the microblaze and the wishbone programming FIFO.    
 
 == Documentation ==
 
@@ -206,7 +206,6 @@ The following is a best practices guide compiled by SAO when trying to bring up 
 
 3) Loading and running bitcodes on SKARAB: One needs proper rev levels of the SKARAB Spartan (1.6) and Virtex 7 (2.7) FPGA firmware  (The latter was known as the “SOC” firmware, now deprecated, and includes the MicroBlaze processor IP). '''NB''': the BSP package has been updated and is now on version 2.7. 
 
-
 4) One also needs the correct version of casperfpga utility compatible with firmware versions. '''NB''': this is currently being addressed in casperfpga. 
 
 5) Our SKARABs shipped with older firmware versions.  In attempting to update them as a first step one of our SKARABs went into a non-responsive state, which was referred to as “bricked” on the CASPER list.  The SKARAB was not in fact strictly bricked, rather it was found that pacing hostname with the DHCP response (via /etc/hosts and dnsmasq) then it would continuously keep sending DHCP requests and never actually boot up with an IP.  We have only best guesses for how we got into this state: namely used a very old and apparently incompatible version of the casperfpga utility to first attempt the firmware upgrade via Ethernet.  Recovery required updating the Virtex 7 firmware via JTAG following unpublished procedures (it is planned to have to take the lids off SKARABs in the field).  For reasons we don’t fully understand the non-responsive unit only recovered on the second JTAG firmware upgrade attempt—a pleasant surprise at that point, we didn’t look that gift horse in the mouth. '''NB''': this should not be an issue for other SKARAB users as the SKARAB will be shipped with the latest firmware. 
@@ -217,6 +216,6 @@ The following is a best practices guide compiled by SAO when trying to bring up 
 
 8) One needs to enable jumbo packets on 1 GigE networks (Server NIC MTU size 1500 to 9000); when not enabled caused checksum errors on loading.  In our case the server NIC was not properly set up.
 
-9) 40GigE communications: To send data from one SKARAB to another, the 40 GbE ports must be routed through a switch in order for the SKARABs to be assigned an IP address via DHCP.  A possible alternative is to use a static IP assignment, but this is not transparently supported in current JASPER tools and libraries.  Covered in detail by Wes and Clifford in this very email thread.
+9) 40GigE communications: To send data from one SKARAB to another, the 40 GbE ports must be routed through a switch in order for the SKARABs to be assigned an IP address via DHCP.  A possible alternative is to use a static IP assignment, but this is not transparently supported in current JASPER tools and libraries.  Covered in detail by Wesley New and Clifford van Dyk in this very email thread.
 
 10) The Jumbo packets issue also arose on the 40 GIgE network.  When trying to send data over 40 GbE from a SKARAB, through the switch, and into a server, the MTU size had to be set to 9000.
