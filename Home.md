@@ -1,3 +1,3 @@
 # CASPER Hardware
 
-Please refer to 
+Please refer to www.github.com/caper-astro/casper-hardware Readme.md file 
